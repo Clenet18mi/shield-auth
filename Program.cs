@@ -5,6 +5,7 @@ using Microsoft.OpenApi.Models;
 using System.Text;
 using ShieldAuth.Data;
 using ShieldAuth.Services;
+using ShieldAuth.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -51,6 +52,14 @@ builder.Services.AddScoped<IAuditLogService, AuditLogService>();
 builder.Services.AddMemoryCache();
 
 var app = builder.Build();
+
+// Seed database
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    context.Database.EnsureCreated();
+    SeedData.Seed(context);
+}
 
 if (app.Environment.IsDevelopment())
 {

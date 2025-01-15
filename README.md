@@ -2,43 +2,50 @@
 
 Serveur d'authentification sécurisé développé avec .NET 8.
 
-## 🚀 Features
+## 🚀 Démarrage Rapide (Docker)
 
-- ✅ Gestion des tokens OAuth2 avec refresh tokens
-- ✅ Protection contre les attaques par force brute avec rate limiting
-- ✅ Logs de connexion détaillés avec audit trail
-- ✅ Système de permissions granulaires (RBAC)
-- ✅ Rate limiting par IP et utilisateur
-- ✅ Validation des tokens JWT
-- ✅ Gestion des sessions
-- ✅ API REST complète avec Swagger
+```bash
+# Démarrer tous les services
+docker-compose up -d
+
+# Les migrations EF Core s'exécutent automatiquement
+
+# Accéder à l'API
+# http://localhost:5000
+# Documentation Swagger: http://localhost:5000/swagger
+```
 
 ## 📋 Prérequis
 
-- .NET 8 SDK
-- SQL Server ou PostgreSQL
-- Visual Studio 2022 ou VS Code
+- Docker & Docker Compose
 
-## 🔧 Installation
+## 🔧 Commandes Utiles
 
 ```bash
-dotnet restore
-dotnet ef database update
+# Voir les logs
+docker-compose logs -f app
+
+# Arrêter les services
+docker-compose down
+
+# Redémarrer
+docker-compose restart
+
+# Reconstruire l'image
+docker-compose build --no-cache
+docker-compose up -d
 ```
-
-## 🏃 Démarrage
-
-```bash
-dotnet run
-```
-
-API disponible sur `http://localhost:5000`
-Swagger UI : `http://localhost:5000/swagger`
 
 ## 📦 Technologies
 
 - .NET 8
+- SQL Server 2022
 - Entity Framework Core
 - OAuth2 / JWT
-- SQL Server/PostgreSQL
 - Swagger
+
+## 🌐 Ports
+
+- API : http://localhost:5000
+- Swagger : http://localhost:5000/swagger
+- SQL Server : localhost:1433
